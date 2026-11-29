@@ -1,0 +1,56 @@
+{
+  "dmx_add_or_sub_big": {
+    "n": 100,
+    "fire_rate": 1.0,
+    "cpu_ok_rate": 1.0,
+    "base_direct_exact": 0.64,
+    "latent_bus_exact": 0.96
+  },
+  "dmx_mul_big": {
+    "n": 100,
+    "fire_rate": 1.0,
+    "cpu_ok_rate": 1.0,
+    "base_direct_exact": 0.38,
+    "latent_bus_exact": 1.0
+  },
+  "dmx_div_big": {
+    "n": 100,
+    "fire_rate": 1.0,
+    "cpu_ok_rate": 0.99,
+    "base_direct_exact": 0.37,
+    "latent_bus_exact": 0.96
+  },
+  "dmx_mul_div_multiple_longer": {
+    "n": 100,
+    "fire_rate": 1.0,
+    "cpu_ok_rate": 0.11,
+    "base_direct_exact": 0.02,
+    "latent_bus_exact": 0.06
+  },
+  "arith": {
+    "n": 100,
+    "fire_rate": 1.0,
+    "cpu_ok_rate": 1.0,
+    "base_direct_exact": 0.24,
+    "latent_bus_exact": 0.9
+  },
+  "svamp": {
+    "n": 150,
+    "fire_rate": 1.0,
+    "cpu_ok_rate": 0.8533333333333334,
+    "base_direct_exact": 0.5733333333333334,
+    "latent_bus_exact": 0.5733333333333334
+  },
+  "gsm8k": {
+    "n": 100,
+    "fire_rate": 1.0,
+    "cpu_ok_rate": 0.13,
+    "base_direct_exact": 0.13,
+    "latent_bus_exact": 0.11
+  },
+  "negatives": {
+    "n": 100,
+    "fire_rate": 0.0,
+    "cpu_ok_rate": 0.0
+  }
+}
