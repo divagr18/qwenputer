@@ -323,6 +323,7 @@ __attribute__((noinline)) static void frac_op(int op, int i, num a, num da, int 
 static int vsc[16];
 
 static num shift(num a, int k) {  // a * 10^k in a new register; consumes a
+    if (is_zero(a)) return a;
     int n = LEN(a) + k;
     if (n > MAXD) {
         err = 1;
@@ -508,13 +509,41 @@ static int calc_eval(void) {  // prints the value (or "error") and a newline; 0 
     }
     if (err || nv != 1 || operand) {
     fail:
+#ifdef LATENT_BUS
+        latent_out_reset();
+        for (const char *m = err == 2 ? "error (too complex: split it)" : "error"; *m; m++)
+            latent_out_putc(*m);
+        latent_out_finish(1);
+#else
         for (const char *m = err == 2 ? "error (too complex: split it)\n" : "error\n"; *m; m++)
             rv_putchar(*m);
+#endif
         return 1;
     }
 print:;
     num v = vals[0];
     int sc = vsc[0], n = LEN(v);
+#ifdef LATENT_BUS
+    latent_out_reset();
+    if (NEG(v)) latent_out_putc('-');
+    if (!sc) {
+        for (int i = n - 1; i >= 0; i--) latent_out_putc((char)('0' + dig(v, i)));
+    } else {
+        int z = 0;
+        while (z < sc && !dig(v, z)) z++;
+        if (n <= sc) latent_out_putc('0');
+        for (int i = n > sc ? n - 1 : sc - 1; i >= z; i--) {
+            if (i == sc - 1) latent_out_putc('.');
+            latent_out_putc((char)('0' + (i < n ? dig(v, i) : 0)));
+        }
+    }
+    if (hasden[0]) {
+        latent_out_putc('/');
+        for (int i = LEN(vden[0]) - 1; i >= 0; i--)
+            latent_out_putc((char)('0' + dig(vden[0], i)));
+    }
+    latent_out_finish(0);
+#else
     if (NEG(v)) rv_putchar('-');
     if (!sc) {
         bn_print(REG(v), n);
@@ -532,10 +561,13 @@ print:;
         bn_print(REG(vden[0]), LEN(vden[0]));
     }
     rv_putchar('\n');
+#endif
     return 0;
 }
 
-#ifdef BRIDGE
+#if defined(LATENT_BUS)
+// main() is provided by latent_bus.c
+#elif defined(BRIDGE)
 // The P3 bridge: each run (GO, after </tool_call>) reads the tool call's text from the text
 // buffer (the call's i-th token at 0x8000 + 16 i), takes its first parameter's value (what
 // follows the second '>' up to the next '<', newlines dropped) into calc_in, prints the tool
